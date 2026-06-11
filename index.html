@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Bantuan & Layanan Dukungan QuickBite</title>
+    <!-- Meta SEO -->
+    <meta name="description" content="Pusat bantuan resmi QuickBite. Cari artikel bantuan, ajukan tiket pengaduan, periksa status sistem layanan, dan hubungi chatbot dukungan kami untuk pelanggan, driver, dan merchant.">
+    <meta name="keywords" content="QuickBite, Pusat Bantuan, Support, Food Delivery, Driver Support, Merchant Support, Refund, Pengaduan Pesanan">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Background decorative glows -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- HEADER & NAVIGASI -->
+    <header id="header">
+        <div class="container">
+            <a href="#" class="logo" id="logoLink">
+                <svg class="logo-svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 50 15 A 35 35 0 1 0 50 85" stroke-width="12" />
+                    <path d="M 50 15 L 90 15" stroke-width="12" />
+                    <path d="M 40 50 L 80 50" stroke-width="12" />
+                    <path d="M 50 85 L 70 85" stroke-width="12" />
+                </svg>
+                <div class="logo-text"><span class="logo-text-quick">QUICK</span><span class="logo-text-bite">BITE</span></div>
+                <div class="logo-badge">Support</div>
+            </a>
+            
+            <nav id="navMenu">
+                <a href="#" class="active" id="navHome">Beranda</a>
+                <a href="#bantuan-segmen" id="navSegment">Pilar Bantuan</a>
+                <a href="#faq" id="navFaq">FAQ</a>
+                <a href="#kirim-tiket" id="navTicket">Ajukan Tiket</a>
+                <a href="#status-layanan" id="navStatus">Status Layanan</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#kirim-tiket" class="btn btn-outline" id="headerTicketBtn">
+                    <i class="fa-solid fa-ticket"></i> Kirim Tiket
+                </a>
+                <div class="mobile-toggle" id="mobileMenuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION & SMART SEARCH -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-brand-logo">
+                <img src="assets/logo.png" alt="QuickBite Logo">
+            </div>
+            <div class="hero-tag">
+                <i class="fa-solid fa-circle-info"></i> Pusat Bantuan Aktif 24/7
+            </div>
+            <h1>Ada yang bisa <span>Kami Bantu</span> hari ini?</h1>
+            <p>Temukan solusi cepat untuk pesanan, kendala aplikasi, pendaftaran mitra, atau hubungi tim dukungan kami secara langsung.</p>
+            
+            <!-- Smart Search Container -->
+            <div class="search-container">
+                <div class="search-box">
+                    <div class="search-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <input type="text" id="searchInput" placeholder="Cari masalah Anda (contoh: 'refund', 'akun', 'promo')..." autocomplete="off">
+                    <button class="search-btn" id="searchBtn">Cari</button>
+                </div>
+                <!-- Search Suggestions Dropdown -->
+                <div class="search-suggestions" id="searchSuggestions">
+                    <!-- Dinamik suggestions ditambahkan lewat JavaScript -->
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="hero-quick-links">
+                <span>Pencarian populer:</span>
+                <a href="#" class="quick-link-tag" data-query="refund">Pengembalian Dana</a>
+                <a href="#" class="quick-link-tag" data-query="gagal bayar">Gagal Bayar</a>
+                <a href="#" class="quick-link-tag" data-query="promo">Klaim Promo</a>
+                <a href="#" class="quick-link-tag" data-query="driver">Pendaftaran Driver</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- USER SEGMENT HUB SECTION -->
+    <section id="bantuan-segmen" style="border-top: 1px solid var(--color-border);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pilar <span>Bantuan Pengguna</span></h2>
+                <p>Pilih kategori yang sesuai dengan kebutuhan Anda untuk panduan yang lebih terfokus dan relevan.</p>
+            </div>
+
+            <!-- Segment Switcher Tabs -->
+            <div class="segments-toggle-container">
+                <div class="segments-tabs">
+                    <div class="segment-tab active" data-segment="customer">
+                        <i class="fa-solid fa-utensils"></i> Pelanggan
+                    </div>
+                    <div class="segment-tab segment-tab-driver" data-segment="driver">
+                        <i class="fa-solid fa-motorcycle"></i> Mitra Driver
+                    </div>
+                    <div class="segment-tab segment-tab-driver" data-segment="merchant">
+                        <i class="fa-solid fa-store"></i> Mitra Merchant
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Segment Content -->
+            <div class="segment-content active" id="segment-customer">
+                <!-- Card 1 -->
+                <div class="support-card glass-panel">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-shopping-bag"></i>
+                    </div>
+                    <h3>Masalah Pesanan</h3>
+                    <p>Kendala pesanan terlambat, item kurang, makanan tidak sesuai, atau pembatalan pesanan.</p>
+                    <ul class="card-links">
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-1">Batalkan pesanan yang sedang berjalan <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-2">Item pesanan kurang atau salah <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-3">Driver tidak dapat dihubungi <i class="fa-solid fa-arrow-right"></i></a></li>
+                    </ul>
+                </div>
+                <!-- Card 2 -->
+                <div class="support-card glass-panel">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h3>Pembayaran & Refund</h3>
+                    <p>Masalah dengan e-wallet, kartu kredit, kegagalan transaksi, dan kebijakan pengembalian dana.</p>
+                    <ul class="card-links">
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-4">Mengajukan refund dana belanja <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-5">Saldo terpotong tapi pesanan gagal <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-6">Mengubah metode pembayaran <i class="fa-solid fa-arrow-right"></i></a></li>
+                    </ul>
+                </div>
+                <!-- Card 3 -->
+                <div class="support-card glass-panel">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <h3>Akun & Keamanan</h3>
+                    <p>Pengaturan profil, verifikasi nomor HP/email, perubahan kata sandi, dan perlindungan akun.</p>
+                    <ul class="card-links">
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-7">Mengubah nomor HP yang terdaftar <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-8">Akun QuickBite ditangguhkan <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-9">Menghapus akun secara permanen <i class="fa-solid fa-arrow-right"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Driver Segment Content -->
+            <div class="segment-content driver-theme" id="segment-driver">
+                <!-- Card 1 -->
+                <div class="support-card glass-panel">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-circle-dollar-to-slot"></i>
+                    </div>
+                    <h3>Insentif & Pendapatan</h3>
+                    <p>Skema bonus, cara pencairan dompet driver, dan laporan rincian pendapatan harian.</p>
+                    <ul class="card-links">
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-10">Kapan bonus harian dicairkan? <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-11">Mengapa insentif saya belum masuk? <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-12">Ketentuan potongan bagi hasil <i class="fa-solid fa-arrow-right"></i></a></li>
+                    </ul>
+                </div>
+                <!-- Card 2 -->
+                <div class="support-card glass-panel">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <h3>Akun & Pendaftaran</h3>
+                    <p>Pendaftaran driver baru, pembaruan SIM/STNK, dan aktivasi akun yang terkena suspensi.</p>
+                    <ul class="card-links">
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-13">Cara memperbarui dokumen STNK/SIM <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-14">Mengaktifkan akun driver tersuspensi <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-15">Persyaratan daftar mitra driver <i class="fa-solid fa-arrow-right"></i></a></li>
+                    </ul>
+                </div>
+                <!-- Card 3 -->
+                <div class="support-card glass-panel">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3>Kendala Aplikasi Driver</h3>
+                    <p>Masalah dengan GPS, pesanan tidak masuk (gagu), atau aplikasi keluar sendiri (crash).</p>
+                    <ul class="card-links">
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-16">Tips mengatasi GPS tidak akurat <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-17">Aplikasi crash saat terima orderan <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-18">Cara mengaktifkan order otomatis <i class="fa-solid fa-arrow-right"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Merchant Segment Content -->
+            <div class="segment-content driver-theme" id="segment-merchant">
+                <!-- Card 1 -->
+                <div class="support-card glass-panel">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <h3>Pengelolaan Menu & Toko</h3>
+                    <p>Cara merubah harga makanan, menambah menu baru, dan mengatur jam buka/tutup resto.</p>
+                    <ul class="card-links">
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-19">Menambahkan menu makanan baru <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-20">Mengatur status resto 'Tutup Sementara' <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-21">Mengubah harga makanan di resto <i class="fa-solid fa-arrow-right"></i></a></li>
+                    </ul>
+                </div>
+                <!-- Card 2 -->
+                <div class="support-card glass-panel">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-money-bill-trend-up"></i>
+                    </div>
+                    <h3>Pencairan & Keuangan</h3>
+                    <p>Prosedur pencairan dana harian (payout), penanganan selisih harga, dan laporan pajak.</p>
+                    <ul class="card-links">
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-22">Jadwal pencairan dana penjualan resto <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-23">Mengajukan koreksi data rekening <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-24">Mengakses laporan bulanan merchant <i class="fa-solid fa-arrow-right"></i></a></li>
+                    </ul>
+                </div>
+                <!-- Card 3 -->
+                <div class="support-card glass-panel">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3>Promosi & Iklan Resto</h3>
+                    <p>Cara membuat diskon khusus, bergabung dalam kampanye QuickBite, dan mengaktifkan iklan.</p>
+                    <ul class="card-links">
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-25">Membuat promo diskon coret/ongkir <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-26">Daftar program promo bundling <i class="fa-solid fa-arrow-right"></i></a></li>
+                        <li><a href="#faq" class="faq-link" data-faq-id="faq-27">Ketentuan bagi hasil program promo <i class="fa-solid fa-arrow-right"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR FAQS SECTION -->
+    <section id="faq" style="background-color: #0c1018; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pertanyaan yang <span>Sering Diajukan</span></h2>
+                <p>Butuh jawaban cepat? Berikut adalah rangkuman solusi dari pertanyaan yang paling sering diajukan pengguna.</p>
+            </div>
+
+            <div class="faq-list" id="faqListContainer">
+                <!-- FAQ 1 -->
+                <div class="faq-item" id="faq-1">
+                    <div class="faq-header">
+                        <span class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i> Bagaimana cara membatalkan pesanan makanan yang sedang berjalan?
+                        </span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">
+                            <p>Pembatalan pesanan dapat dilakukan langsung dari aplikasi QuickBite dengan ketentuan berikut:</p>
+                            <ul style="margin-left: 20px; margin-top: 8px; list-style-type: square;">
+                                <li>Pesanan dapat dibatalkan secara instan apabila restoran <strong>belum mulai memasak</strong> pesanan Anda (biasanya dalam waktu 2 menit setelah pesanan diterima).</li>
+                                <li>Jika driver sudah menuju restoran atau makanan sedang dimasak, hubungi Driver Anda via chat aplikasi untuk opsi pembatalan, atau hubungi customer support melalui tombol ajukan tiket di bawah.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item" id="faq-2">
+                    <div class="faq-header">
+                        <span class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i> Makanan yang saya terima salah atau item pesanan kurang. Apa yang harus saya lakukan?
+                        </span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">
+                            <p>Kami memohon maaf atas ketidaknyamanan tersebut. Silakan ajukan komplain melalui langkah berikut:</p>
+                            <ol style="margin-left: 20px; margin-top: 8px;">
+                                <li>Buka riwayat pesanan Anda di aplikasi QuickBite.</li>
+                                <li>Pilih pesanan yang bermasalah, lalu klik <strong>"Laporkan Masalah"</strong>.</li>
+                                <li>Unggah foto makanan yang Anda terima beserta struk pembayaran dari restoran.</li>
+                                <li>Tim kami akan memverifikasi laporan Anda dalam 1x24 jam dan mengembalikan dana (refund) untuk item yang hilang/salah ke e-wallet Anda.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item" id="faq-4">
+                    <div class="faq-header">
+                        <span class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i> Bagaimana proses pengembalian dana (refund) QuickBite?
+                        </span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">
+                            <p>Jika pengajuan refund Anda disetujui oleh tim peninjau QuickBite:</p>
+                            <ul style="margin-left: 20px; margin-top: 8px; list-style-type: square;">
+                                <li><strong>E-Wallet (BitePay, OVO, GOPAY):</strong> Dana akan dikembalikan instan dalam 5-10 menit setelah persetujuan.</li>
+                                <li><strong>Kartu Kredit/Debit:</strong> Proses pengembalian membutuhkan waktu 3-7 hari kerja sesuai kebijakan bank penerbit kartu.</li>
+                                <li><strong>Transfer Bank manual:</strong> Pengembalian dana dikirimkan dalam waktu 1-2 hari kerja.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item" id="faq-5">
+                    <div class="faq-header">
+                        <span class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i> Saldo saya terpotong tetapi status pesanan gagal atau dibatalkan.
+                        </span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">
+                            <p>Jika transaksi gagal namun saldo e-wallet/bank Anda terpotong, sistem kami akan melakukan pendeteksian otomatis. Dana umumnya akan dikembalikan secara otomatis (auto-refund) dalam waktu maksimal 30 menit. Jika dalam waktu 1 jam dana belum kembali, mohon ajukan tiket bantuan di bawah dengan melampirkan bukti mutasi rekening atau screenshot potongan saldo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 10 -->
+                <div class="faq-item" id="faq-10">
+                    <div class="faq-header">
+                        <span class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i> [Driver] Kapan insentif/bonus harian dicairkan ke rekening?
+                        </span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">
+                            <p>Insentif harian yang berhasil diperoleh mitra driver setelah memenuhi target poin akan diakumulasikan ke Dompet Driver setiap pukul 23:59 WIB. Mitra dapat melakukan penarikan dana (withdraw) secara instan ke rekening bank terdaftar kapan saja, dengan batas maksimal 1 kali penarikan per hari tanpa biaya admin.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 15 -->
+                <div class="faq-item" id="faq-15">
+                    <div class="faq-header">
+                        <span class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i> [Driver] Apa saja persyaratan daftar menjadi mitra driver QuickBite?
+                        </span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">
+                            <p>Dokumen wajib untuk mendaftar sebagai mitra driver QuickBite adalah:</p>
+                            <ul style="margin-left: 20px; margin-top: 8px; list-style-type: square;">
+                                <li>KTP asli (minimal usia 18 tahun, maksimal 55 tahun).</li>
+                                <li>SIM C aktif yang sesuai dengan kendaraan.</li>
+                                <li>STNK kendaraan dengan pajak aktif (usia motor maksimal 8 tahun).</li>
+                                <li>SKCK aktif (dapat menyusul maksimal 14 hari kerja setelah registrasi).</li>
+                                <li>Rekening bank atas nama pribadi sesuai KTP.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 19 -->
+                <div class="faq-item" id="faq-19">
+                    <div class="faq-header">
+                        <span class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i> [Merchant] Bagaimana cara mengubah harga atau menambahkan menu makanan baru?
+                        </span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">
+                            <p>Perubahan menu dan harga dapat diatur langsung melalui aplikasi <strong>QuickBite Merchant</strong>:</p>
+                            <ol style="margin-left: 20px; margin-top: 8px;">
+                                <li>Masuk ke Tab <strong>"Menu"</strong> di bagian bawah aplikasi Merchant.</li>
+                                <li>Untuk merubah harga: Klik ikon pensil pada menu terkait, edit nominal harga, lalu simpan.</li>
+                                <li>Untuk tambah menu: Klik tombol <strong>"+ Tambah Menu Baru"</strong>, masukkan foto beresolusi tinggi, nama makanan, deskripsi singkat, kategori, dan harga.</li>
+                                <li>Tim kurator QuickBite akan memvalidasi perubahan menu baru Anda dalam waktu maksimal 2 jam sebelum menu ditampilkan di aplikasi pelanggan.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUPPORT TICKET & LIVE STATUS SECTION -->
+    <section id="kirim-tiket">
+        <div class="container">
+            <div class="support-panel-grid">
+                
+                <!-- Ticket Submission Form -->
+                <div class="ticket-form-wrapper glass-panel" id="ticketPanel">
+                    <h3>Ajukan Tiket Dukungan</h3>
+                    <p>Tidak menemukan jawaban di FAQ? Kirim detail masalah Anda di sini. Tim support QuickBite akan merespon tiket Anda dalam waktu 1-2 jam kerja.</p>
+                    
+                    <!-- Real Form -->
+                    <form id="supportTicketForm" action="https://formsubmit.co/quickbite389@gmail.com" method="POST" enctype="multipart/form-data">
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="formName">Nama Lengkap</label>
+                                <input type="text" id="formName" name="Nama Lengkap" class="form-control" placeholder="Masukkan nama Anda" required>
+                                <span class="error-msg" id="err-formName">Nama lengkap harus diisi</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="formEmail">Alamat Email</label>
+                                <input type="email" id="formEmail" name="Email" class="form-control" placeholder="nama@email.com" required>
+                                <span class="error-msg" id="err-formEmail">Format email tidak valid</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="formRole">Kategori Pengguna</label>
+                                <select id="formRole" name="Kategori Pengguna" class="form-control" required>
+                                    <option value="" disabled selected>Pilih status Anda</option>
+                                    <option value="customer">Pelanggan QuickBite</option>
+                                    <option value="driver">Mitra Driver</option>
+                                    <option value="merchant">Mitra Merchant (Resto)</option>
+                                </select>
+                                <span class="error-msg" id="err-formRole">Silakan pilih kategori pengguna</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="formTopic">Topik Masalah</label>
+                                <select id="formTopic" name="Topik Masalah" class="form-control" required>
+                                    <option value="" disabled selected>Pilih topik kendala</option>
+                                    <option value="pembayaran">Masalah Pembayaran / Refund</option>
+                                    <option value="pesanan">Masalah Pesanan Makanan</option>
+                                    <option value="aplikasi">Kendala Aplikasi & Sistem</option>
+                                    <option value="akun">Keamanan Akun & Suspensi</option>
+                                    <option value="lainnya">Lainnya / Masalah Umum</option>
+                                </select>
+                                <span class="error-msg" id="err-formTopic">Silakan pilih topik masalah</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formSubject">Subjek / Judul Tiket</label>
+                            <input type="text" id="formSubject" name="Subjek" class="form-control" placeholder="Contoh: Refund Dana Belanja Belum Masuk" required>
+                            <span class="error-msg" id="err-formSubject">Subjek harus diisi</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formMessage">Deskripsi Detail Masalah</label>
+                            <textarea id="formMessage" name="Deskripsi Masalah" class="form-control" rows="5" placeholder="Tuliskan kronologi masalah Anda secara lengkap (masukkan nomor pesanan jika ada)" required></textarea>
+                            <span class="error-msg" id="err-formMessage">Tuliskan pesan penjelasan Anda</span>
+                        </div>
+
+                        <!-- Drag and Drop Image Uploader -->
+                        <div class="form-group">
+                            <label>Lampiran Pendukung (Opsional)</label>
+                            <div class="file-upload-drag" id="dragDropArea">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p>Klik untuk memilih file atau seret file gambar/PDF ke sini</p>
+                                <span>Maksimal ukuran file: 5MB (Format: JPG, PNG, PDF)</span>
+                                <input type="file" id="fileInput" name="Lampiran" style="display: none;" accept="image/png, image/jpeg, application/pdf" multiple>
+                            </div>
+                            <div class="file-preview-container" id="filePreviewContainer">
+                                <!-- Preview files will render here dynamically -->
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; height: 50px;">
+                            <i class="fa-solid fa-paper-plane"></i> Kirim Tiket Bantuan
+                        </button>
+                    </form>
+
+                    <!-- Success State View (hidden initially) -->
+                    <div class="form-success-alert" id="formSuccessAlert">
+                        <div class="success-icon-wrapper">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h4>Tiket Berhasil Dikirim!</h4>
+                        <p>Tiket dukungan Anda telah terdaftar dengan ID referensi <strong id="ticketRefId">#QB-89218</strong>. Tim support kami telah mengirimkan email konfirmasi ke alamat Anda.</p>
+                        <button class="btn btn-secondary" id="resetFormBtn">Buat Tiket Baru</button>
+                    </div>
+
+                </div>
+
+                <!-- Live System Status Side Panel -->
+                <div class="status-side-panel glass-panel" id="status-layanan">
+                    <h4><i class="fa-solid fa-circle-nodes"></i> Status Sistem QuickBite</h4>
+                    
+                    <div class="status-summary">
+                        <div class="status-dot-pulse"></div>
+                        <div class="status-summary-text">Semua Sistem Beroperasi Normal</div>
+                    </div>
+
+                    <div class="status-items">
+                        <div class="status-item">
+                            <div class="status-item-name">Aplikasi Pelanggan (Android/iOS)</div>
+                            <div class="status-item-badge operational">Normal</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-item-name">Aplikasi Driver (GPS & Routing)</div>
+                            <div class="status-item-badge operational">Normal</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-item-name">Portal Merchant & Kasir Resto</div>
+                            <div class="status-item-badge operational">Normal</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-item-name">Gerbang Pembayaran & e-Wallet</div>
+                            <div class="status-item-badge operational">Normal</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-item-name">Sistem API Pengiriman Driver</div>
+                            <div class="status-item-badge operational">Normal</div>
+                        </div>
+                    </div>
+
+                    <!-- Uptime Graph Simulation -->
+                    <div style="margin-top: 36px;">
+                        <span style="font-size: 0.85rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase;">Riwayat Keandalan (90 Hari Terakhir)</span>
+                        <div class="status-graph" id="uptimeGraph">
+                            <!-- 30 mini bars generated in JS to make it look hyper-realistic -->
+                        </div>
+                        <div class="status-graph-info">
+                            <span>90 hari lalu</span>
+                            <span>99.98% Uptime</span>
+                            <span>Hari ini</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER SECTION: 3 APLIKASI MOBILE -->
+    <section class="apps-section" style="border-top: 1px solid var(--color-border); background: linear-gradient(180deg, var(--color-bg-deep) 0%, #05070a 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ekosistem Aplikasi <span>QuickBite</span></h2>
+                <p>Unduh salah satu atau semua aplikasi kami sesuai kebutuhan Anda — tersedia di Google Play & App Store.</p>
+            </div>
+
+            <div class="apps-grid">
+                <!-- App 1: QuickDriver -->
+                <div class="app-card glass-panel">
+                    <div class="app-icon-wrapper" style="background: rgba(255,107,53,0.12); border: 1.5px solid rgba(255,107,53,0.25);">
+                        <img src="assets/app-quickdriver.png" alt="QuickDriver App Icon">
+                    </div>
+                    <div class="app-card-body">
+                        <div class="app-badge" style="background: rgba(255,107,53,0.1); color: var(--color-orange-primary); border-color: rgba(255,107,53,0.2);">
+                            <i class="fa-solid fa-motorcycle"></i> Mitra Driver
+                        </div>
+                        <h3 class="app-name">QuickDriver</h3>
+                        <p class="app-desc">Kelola orderan, pantau penghasilan harian, dan navigasi pengantaran lebih mudah.</p>
+                        <div class="app-store-btns">
+                            <a href="#" class="app-store-btn"><i class="fa-brands fa-google-play"></i> Play Store</a>
+                            <a href="#" class="app-store-btn"><i class="fa-brands fa-apple"></i> App Store</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App 2: QuickBite -->
+                <div class="app-card glass-panel app-card-featured">
+                    <div class="app-icon-wrapper" style="background: rgba(255,107,53,0.15); border: 1.5px solid rgba(255,107,53,0.4);">
+                        <img src="assets/app-quickbite.png" alt="QuickBite App Icon">
+                    </div>
+                    <div class="app-card-body">
+                        <div class="app-badge" style="background: rgba(255,107,53,0.1); color: var(--color-orange-primary); border-color: rgba(255,107,53,0.2);">
+                            <i class="fa-solid fa-utensils"></i> Pelanggan
+                        </div>
+                        <h3 class="app-name">QuickBite</h3>
+                        <p class="app-desc">Pesan makanan favorit dari ratusan restoran terdekat dalam hitungan menit.</p>
+                        <div class="app-store-btns">
+                            <a href="#" class="app-store-btn app-store-btn-primary"><i class="fa-brands fa-google-play"></i> Play Store</a>
+                            <a href="#" class="app-store-btn app-store-btn-primary"><i class="fa-brands fa-apple"></i> App Store</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App 3: QuickRestoran -->
+                <div class="app-card glass-panel">
+                    <div class="app-icon-wrapper" style="background: rgba(16,185,129,0.12); border: 1.5px solid rgba(16,185,129,0.25);">
+                        <img src="assets/app-quickrestoran.png" alt="QuickRestoran App Icon">
+                    </div>
+                    <div class="app-card-body">
+                        <div class="app-badge" style="background: rgba(16,185,129,0.1); color: var(--color-green-primary); border-color: rgba(16,185,129,0.2);">
+                            <i class="fa-solid fa-store"></i> Merchant
+                        </div>
+                        <h3 class="app-name">QuickRestoran</h3>
+                        <p class="app-desc">Kelola menu, terima pesanan, dan pantau penjualan restoran Anda secara real-time.</p>
+                        <div class="app-store-btns">
+                            <a href="#" class="app-store-btn app-store-btn-green"><i class="fa-brands fa-google-play"></i> Play Store</a>
+                            <a href="#" class="app-store-btn app-store-btn-green"><i class="fa-brands fa-apple"></i> App Store</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SYSTEM -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <svg class="logo-svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M 50 15 A 35 35 0 1 0 50 85" stroke-width="12" />
+                            <path d="M 50 15 L 90 15" stroke-width="12" />
+                            <path d="M 40 50 L 80 50" stroke-width="12" />
+                            <path d="M 50 85 L 70 85" stroke-width="12" />
+                        </svg>
+                        <div class="logo-text"><span class="logo-text-quick">QUICK</span><span class="logo-text-bite">BITE</span></div>
+                    </a>
+                    <p>Layanan pesan-antar makanan instan yang menghubungkan ratusan restoran favorit dengan jutaan lapar dalam hitungan menit.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Untuk Pelanggan</h5>
+                    <ul>
+                        <li><a href="#">Cara Memesan</a></li>
+                        <li><a href="#">Daftar Restoran Terdekat</a></li>
+                        <li><a href="#">Promo Terbaru</a></li>
+                        <li><a href="#">Kebijakan Refund Dana</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Untuk Mitra</h5>
+                    <ul>
+                        <li><a href="#">Daftar Mitra Driver</a></li>
+                        <li><a href="#">Daftar Mitra Restoran (Merchant)</a></li>
+                        <li><a href="#">Pusat Pelatihan Mitra</a></li>
+                        <li><a href="#">Ketentuan Layanan Driver</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Hubungi Kami</h5>
+                    <ul>
+                        <li><a href="#">Kantor Pusat QuickBite</a></li>
+                        <li><a href="mailto:quickbite389@gmail.com">quickbite389@gmail.com</a></li>
+                        <li><a href="tel:0895345774446">0895-3457-74446</a></li>
+                        <li><a href="#kirim-tiket">Form Bantuan Tiket</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 QuickBite Indonesia. Hak Cipta Dilindungi Undang-Undang.</div>
+                <div class="footer-bottom-links">
+                    <a href="#">Syarat & Ketentuan</a>
+                    <a href="#">Kebijakan Privasi</a>
+                    <a href="#">Keamanan Sistem</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING LIVE CHAT WIDGET (BITEBOT) -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-trigger" id="chatTrigger">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+        
+        <div class="chat-window glass-panel">
+            <div class="chat-header">
+                <div class="chat-bot-profile">
+                    <div class="bot-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bot-info">
+                        <span class="bot-name">BiteBot Support</span>
+                        <span class="bot-status">
+                            <span class="bot-status-dot"></span> Online
+                        </span>
+                    </div>
+                </div>
+                <div class="chat-close-btn" id="chatCloseBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+
+            <!-- Chat Message Area -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-bubble bot">
+                    Halo! Saya <strong>BiteBot</strong>, asisten virtual QuickBite. Ada masalah yang bisa saya bantu sekarang?
+                </div>
+            </div>
+
+            <!-- Suggested Quick FAQ Actions -->
+            <div class="chat-suggested-actions" id="chatSuggestionsContainer">
+                <button class="suggested-action-btn" data-question="Cara batalkan pesanan">Cara batalkan pesanan?</button>
+                <button class="suggested-action-btn" data-question="Pesanan saya belum sampai">Pesanan belum sampai</button>
+                <button class="suggested-action-btn" data-question="Bagaimana cara refund dana">Cara refund dana?</button>
+                <button class="suggested-action-btn" data-question="Daftar driver baru">Daftar driver baru?</button>
+            </div>
+
+            <!-- Chat input Area -->
+            <div class="chat-input-bar">
+                <input type="text" id="chatInput" placeholder="Ketik pesan Anda..." autocomplete="off">
+                <button class="chat-send-btn" id="chatSendBtn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="app.js"></script>
+</body>
+</html>
